@@ -1,9 +1,13 @@
-﻿import os
+import os
 
 
 class BaseConfig:
+    _database_url = os.getenv("DATABASE_URL", "sqlite:///cyber_altar.db")
+    if _database_url.startswith("postgres://"):
+        _database_url = _database_url.replace("postgres://", "postgresql://", 1)
+
     SECRET_KEY = os.getenv("SECRET_KEY", "change-this-in-production")
-    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL", "sqlite:///cyber_altar.db")
+    SQLALCHEMY_DATABASE_URI = _database_url
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
