@@ -854,6 +854,29 @@ img {
     text-shadow: 0 0 12px rgba(255, 51, 51, 0.6);
 }
 
+.sanity-panel.spend-flash {
+    animation: sanitySpendFlash 0.22s ease-out;
+}
+
+@keyframes sanitySpendFlash {
+    0% {
+        box-shadow:
+            inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+            0 0 0 1px rgba(77, 212, 255, 0.08);
+    }
+    38% {
+        box-shadow:
+            inset 0 0 0 1px rgba(255, 120, 120, 0.18),
+            0 0 0 1px rgba(255, 80, 80, 0.36),
+            0 0 14px rgba(255, 80, 80, 0.26);
+    }
+    100% {
+        box-shadow:
+            inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+            0 0 0 1px rgba(77, 212, 255, 0.08);
+    }
+}
+
 .deity-zone {
     min-height: 0;
     display: grid;
@@ -873,6 +896,31 @@ img {
 
 .deity-frame.drag-over {
     box-shadow: inset 0 0 0 2px rgba(0, 255, 204, 0.85), 0 0 24px rgba(0, 255, 204, 0.25);
+}
+
+.deity-frame.extracting::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(255, 0, 0, 0.16), transparent 32%, rgba(0, 255, 0, 0.14) 68%, rgba(0, 120, 255, 0.16)),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.09),
+            rgba(255, 255, 255, 0.09) 2px,
+            transparent 2px,
+            transparent 6px
+        );
+    mix-blend-mode: screen;
+    animation: deityExtractGlitch 0.24s steps(2, jump-none);
+    pointer-events: none;
+}
+
+@keyframes deityExtractGlitch {
+    0% { transform: translate(0, 0); opacity: 0; }
+    20% { transform: translate(7px, -2px); opacity: 0.9; }
+    55% { transform: translate(-6px, 2px); opacity: 0.72; }
+    100% { transform: translate(0, 0); opacity: 0; }
 }
 
 .holo-grid {
@@ -1216,6 +1264,75 @@ img {
     min-height: 30px;
     display: grid;
     place-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.inv-slot::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+    pointer-events: none;
+}
+
+.inv-slot.slot-impact::after {
+    animation: slotImpactRipple 0.62s ease-out;
+}
+
+.inv-slot.slot-impact-brain::after {
+    border-color: rgba(57, 255, 20, 0.85);
+    box-shadow: 0 0 16px rgba(57, 255, 20, 0.6);
+}
+
+.inv-slot.slot-impact-floppy::after {
+    border-color: rgba(77, 212, 255, 0.9);
+    box-shadow: 0 0 16px rgba(77, 212, 255, 0.62);
+}
+
+.inv-slot.slot-impact-amulet::after {
+    border-color: rgba(245, 215, 102, 0.92);
+    box-shadow: 0 0 18px rgba(245, 215, 102, 0.62);
+}
+
+.inv-slot.slot-impact-floppy {
+    animation: slotCompileFlash 0.32s ease-out;
+}
+
+.inv-slot.slot-impact-amulet {
+    animation: slotLockHit 0.26s ease-out;
+}
+
+@keyframes slotImpactRipple {
+    0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(6);
+    }
+}
+
+@keyframes slotCompileFlash {
+    0% {
+        background: linear-gradient(0deg, rgba(77, 212, 255, 0.44), rgba(2, 7, 10, 0.7));
+    }
+    100% {
+        background: rgba(2, 7, 10, 0.7);
+    }
+}
+
+@keyframes slotLockHit {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.08); }
+    100% { transform: scale(1); }
 }
 
 .slot-placeholder {
@@ -1304,6 +1421,56 @@ img {
     background:
         linear-gradient(180deg, rgba(15, 25, 30, 0.92), rgba(9, 14, 19, 0.94)),
         radial-gradient(circle at 0% 0%, rgba(140, 108, 255, 0.08), transparent 32%);
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.shop-item.scan-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent, rgba(77, 212, 255, 0.34), transparent);
+    mix-blend-mode: screen;
+    animation: scanPulse 0.56s linear;
+    pointer-events: none;
+}
+
+.shop-item.flip-pass {
+    animation: passCardFlip 0.44s ease-out;
+}
+
+.shop-item.flip-pass::after {
+    content: "[ PASS ]";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #8ef9ff;
+    font-family: var(--pixel-font);
+    font-size: 0.54rem;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 12px rgba(77, 212, 255, 0.7);
+    background: rgba(8, 24, 29, 0.76);
+    animation: passGlyphFlash 0.44s ease-out;
+    pointer-events: none;
+}
+
+@keyframes scanPulse {
+    0% { transform: translateY(-100%); opacity: 0; }
+    20% { opacity: 0.9; }
+    100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes passCardFlip {
+    0% { transform: rotateY(0deg) scale(1); }
+    52% { transform: rotateY(90deg) scale(1.04); }
+    100% { transform: rotateY(0deg) scale(1); }
+}
+
+@keyframes passGlyphFlash {
+    0% { opacity: 0; }
+    30% { opacity: 1; }
+    100% { opacity: 0; }
 }
 
 .item-art {
@@ -1423,6 +1590,178 @@ img {
     border-color: rgba(140, 108, 255, 0.8);
     background: rgba(28, 22, 45, 0.82);
     box-shadow: 0 0 16px rgba(140, 108, 255, 0.35);
+}
+
+.core-altar.intrusion-on {
+    box-shadow:
+        0 0 0 1px rgba(77, 212, 255, 0.3),
+        inset 0 0 36px rgba(77, 212, 255, 0.12);
+}
+
+.core-altar.pass-rain-on {
+    box-shadow:
+        0 0 0 1px rgba(245, 215, 102, 0.44),
+        inset 0 0 42px rgba(245, 215, 102, 0.16);
+}
+
+.barrage-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 88;
+}
+
+.binary-barrage {
+    background: radial-gradient(circle at 50% 50%, rgba(6, 18, 22, 0.32), transparent 72%);
+}
+
+.binary-line {
+    position: absolute;
+    left: var(--left-start, 105vw);
+    top: var(--top, 50%);
+    font-family: var(--mono-font);
+    font-size: var(--size, 0.92rem);
+    letter-spacing: 0.08em;
+    color: hsl(var(--hue, 182), 98%, 66%);
+    text-shadow: 0 0 10px rgba(77, 212, 255, 0.7);
+    white-space: nowrap;
+    animation: binaryBarrageFly var(--dur, 2.2s) linear var(--delay, 0s) forwards;
+}
+
+@keyframes binaryBarrageFly {
+    from {
+        transform: translateX(0);
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    to {
+        transform: translateX(-220vw);
+        opacity: 0;
+    }
+}
+
+.pass-barrage {
+    background: radial-gradient(circle at 50% 50%, rgba(36, 24, 8, 0.28), transparent 70%);
+}
+
+.pass-tag {
+    position: absolute;
+    left: var(--left, 50%);
+    top: var(--top, 50%);
+    font-family: var(--pixel-font);
+    font-size: var(--size, 1.12rem);
+    letter-spacing: 0.06em;
+    color: #ffef9f;
+    text-shadow:
+        0 0 10px rgba(245, 215, 102, 0.9),
+        0 0 24px rgba(245, 215, 102, 0.45);
+    transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.6);
+    opacity: 0;
+    animation: passTagBurst var(--dur, 1.6s) ease-out var(--delay, 0s) forwards;
+}
+
+@keyframes passTagBurst {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.5);
+    }
+    18% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1.18);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -78%) rotate(var(--rot, 0deg)) scale(0.9);
+    }
+}
+
+.loot-fx-node {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translate3d(0, 0, 0);
+    pointer-events: none;
+    z-index: 90;
+}
+
+.loot-fx-node img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.loot-brain-fly {
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(57, 255, 20, 0.5);
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(57, 255, 20, 0.28), rgba(6, 13, 10, 0.72));
+    box-shadow: 0 0 18px rgba(57, 255, 20, 0.38);
+    display: grid;
+    place-items: center;
+}
+
+.loot-brain-fly::after {
+    content: "";
+    position: absolute;
+    left: -22px;
+    right: -22px;
+    top: 50%;
+    height: 2px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.66), transparent);
+    filter: blur(1px);
+}
+
+.loot-brain-fly img {
+    width: 34px;
+    height: 34px;
+    filter: drop-shadow(0 0 8px rgba(57, 255, 20, 0.65));
+}
+
+.loot-floppy-fly {
+    width: 138px;
+    height: 44px;
+    display: block;
+}
+
+.loot-floppy-fly .data-strip {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(77, 212, 255, 0), rgba(77, 212, 255, 0.92), rgba(77, 212, 255, 0));
+    box-shadow: 0 0 7px rgba(77, 212, 255, 0.58);
+    opacity: 0.95;
+    animation: stripPulse 0.54s linear infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes stripPulse {
+    0% { transform: scaleX(0.4); opacity: 0.25; }
+    40% { transform: scaleX(1); opacity: 0.95; }
+    100% { transform: scaleX(0.34); opacity: 0.2; }
+}
+
+.loot-chip-fly {
+    width: 70px;
+    height: 24px;
+    border: 1px solid rgba(245, 215, 102, 0.85);
+    background: linear-gradient(90deg, rgba(245, 215, 102, 0.18), rgba(26, 18, 5, 0.92));
+    box-shadow: 0 0 16px rgba(245, 215, 102, 0.48);
+    display: grid;
+    place-items: center;
+}
+
+.chip-pass {
+    font-family: var(--pixel-font);
+    font-size: 0.5rem;
+    letter-spacing: 0.06em;
+    color: #ffe28f;
+    text-shadow: 0 0 8px rgba(245, 215, 102, 0.65);
 }
 
 .core-altar.glitch::before,
