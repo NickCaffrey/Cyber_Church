@@ -306,6 +306,7 @@ img {
 .coverflow-wrap {
     position: relative;
     margin-top: 0.36rem;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .node-grid {
@@ -316,7 +317,8 @@ img {
     transform-style: preserve-3d;
     overflow: hidden;
     user-select: none;
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
+    overscroll-behavior-x: contain;
 }
 
 .node-grid::before {
@@ -384,6 +386,7 @@ img {
         box-shadow 0.2s ease,
         filter 0.2s ease;
     clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+    touch-action: manipulation;
 }
 
 .node-grid.deck-ready .node-btn {
@@ -497,6 +500,38 @@ img {
     color: #9bb4c0;
     font-family: var(--mono-font);
     font-size: 0.88rem;
+}
+
+.coverflow-mobile-nav {
+    display: none;
+    margin-top: 0.32rem;
+    justify-content: center;
+    gap: 0.44rem;
+}
+
+.deck-nav-btn {
+    min-width: 58px;
+    min-height: 38px;
+    border: 1px solid rgba(77, 212, 255, 0.42);
+    background: linear-gradient(180deg, rgba(8, 20, 24, 0.92), rgba(6, 12, 16, 0.9));
+    color: #dbf8ff;
+    font-family: var(--mono-font);
+    font-size: 0.94rem;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(77, 212, 255, 0.12);
+    transition: border-color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+}
+
+.deck-nav-btn:hover,
+.deck-nav-btn:focus-visible {
+    border-color: rgba(57, 255, 20, 0.68);
+    box-shadow:
+        0 0 0 1px rgba(57, 255, 20, 0.35),
+        0 0 14px rgba(57, 255, 20, 0.2);
+}
+
+.deck-nav-btn:active {
+    transform: translateY(1px) scale(0.98);
 }
 
 .holo-deck-panel {
@@ -2289,6 +2324,10 @@ img {
         font-size: 0.76rem;
     }
 
+    .coverflow-mobile-nav {
+        display: flex;
+    }
+
     .wall-grid {
         grid-template-columns: 1fr;
     }
@@ -2340,6 +2379,12 @@ img {
 
     .coverflow-tip {
         font-size: 0.78rem;
+    }
+
+    .deck-nav-btn {
+        min-width: 62px;
+        min-height: 40px;
+        font-size: 1rem;
     }
 
     .nav-wrap {

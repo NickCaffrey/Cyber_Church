@@ -1,13 +1,13 @@
-SUBJECT_SEED_DATA = [
+﻿SUBJECT_SEED_DATA = [
     {
         "slug": "math",
         "name_zh": "数学",
         "theme_color": "#14B8A6",
         "figures": [
             ("牛顿", "微积分共创者", "把连续变化写进可计算的公式。", "portraits/math-newton.jpg"),
-            ("莱布尼茨", "微积分共创者", "用符号系统让求导与积分更高效。", "avatars/math-leibniz.svg"),
+            ("莱布尼茨", "微积分共创者", "用符号系统让求导与积分更高效。", "portraits/math-leibniz.jpg"),
             ("高斯", "线性代数奠基代表", "把复杂结构压缩成优雅定理。", "portraits/math-gauss.jpg"),
-            ("拉普拉斯", "概率论与数理统计先驱", "把不确定性转成可推断的分布。", "avatars/math-laplace.svg"),
+            ("拉普拉斯", "概率论与数理统计先驱", "把不确定性转成可推断的分布。", "portraits/math-laplace.jpg"),
         ],
     },
     {
@@ -17,8 +17,8 @@ SUBJECT_SEED_DATA = [
         "figures": [
             ("伽利略", "经典力学先驱", "让实验成为验证物理规律的核心。", "portraits/physics-galileo.jpg"),
             ("牛顿", "经典力学奠基者", "从苹果到行星，一条定律贯通。", "portraits/physics-newton.jpg"),
-            ("麦克斯韦", "电磁学大成者", "把电与磁统一成优雅方程组。", "avatars/physics-maxwell.svg"),
-            ("薛定谔", "波动力学创始人", "用波函数刻画微观世界。", "avatars/physics-schrodinger.svg"),
+            ("麦克斯韦", "电磁学大成者", "把电与磁统一成优雅方程组。", "portraits/physics-maxwell.jpg"),
+            ("薛定谔", "波动力学创始人", "用波函数刻画微观世界。", "portraits/physics-schrodinger.jpg"),
         ],
     },
     {
@@ -26,11 +26,11 @@ SUBJECT_SEED_DATA = [
         "name_zh": "计算机",
         "theme_color": "#0EA5E9",
         "figures": [
-            ("丹尼斯·里奇", "C 语言之父", "用简洁而强大的语言影响系统编程。", "avatars/cs-ritchie.svg"),
+            ("丹尼斯·里奇", "C 语言之父", "用简洁而强大的语言影响系统编程。", "portraits/cs-ritchie.jpg"),
             ("Donald Knuth", "算法大师", "代码既要正确，也要优雅。", "portraits/cs-knuth.jpg"),
             ("冯·诺依曼", "现代计算机体系先驱", "程序与数据共享存储结构。", "portraits/cs-vonneumann.jpg"),
-            ("林纳斯·托瓦兹", "Linux 之父", "开放协作让系统工程持续进化。", "avatars/cs-linus.svg"),
-            ("温特·瑟夫", "互联网先驱", "推动 TCP/IP 让网络互联成为现实。", "avatars/cs-vintcerf.svg"),
+            ("林纳斯·托瓦兹", "Linux 之父", "开放协作让系统工程持续进化。", "portraits/cs-linus.jpg"),
+            ("温特·瑟夫", "互联网先驱", "推动 TCP/IP 让网络互联成为现实。", "portraits/cs-vintcerf.jpg"),
         ],
     },
     {
@@ -38,10 +38,10 @@ SUBJECT_SEED_DATA = [
         "name_zh": "电子信息",
         "theme_color": "#8B5CF6",
         "figures": [
-            ("基尔霍夫", "电路定律提出者", "用节点与回路定律读懂电路。", "avatars/ee-kirchhoff.svg"),
-            ("肖克利", "晶体管先驱", "半导体器件开启电子时代。", "avatars/ee-shockley.svg"),
-            ("傅里叶", "谐波分析奠基人", "把复杂信号拆成频域语言。", "avatars/ee-fourier.svg"),
-            ("香农", "信息论之父", "用比特定义通信系统极限。", "avatars/ee-shannon.svg"),
+            ("基尔霍夫", "电路定律提出者", "用节点与回路定律读懂电路。", "portraits/ee-kirchhoff.jpg"),
+            ("肖克利", "晶体管先驱", "半导体器件开启电子时代。", "portraits/ee-shockley.jpg"),
+            ("傅里叶", "谐波分析奠基人", "把复杂信号拆成频域语言。", "portraits/ee-fourier.jpg"),
+            ("香农", "信息论之父", "用比特定义通信系统极限。", "portraits/ee-shannon.jpg"),
         ],
     },
     {
@@ -50,8 +50,8 @@ SUBJECT_SEED_DATA = [
         "theme_color": "#10B981",
         "figures": [
             ("门捷列夫", "元素周期表发现者", "把元素排成可预言的秩序。", "portraits/chem-mendeleev.jpg"),
-            ("凯库勒", "有机化学关键奠基者", "提出苯环结构，重塑有机化学。", "avatars/chem-kekule.svg"),
-            ("吉布斯", "化学热力学奠基人", "用自由能连接平衡与反应方向。", "avatars/chem-gibbs.svg"),
+            ("凯库勒", "有机化学关键奠基者", "提出苯环结构，重塑有机化学。", "portraits/chem-kekule.jpg"),
+            ("吉布斯", "化学热力学奠基人", "用自由能连接平衡与反应方向。", "portraits/chem-gibbs.jpg"),
         ],
     },
     {
@@ -68,8 +68,8 @@ SUBJECT_SEED_DATA = [
         "name_zh": "文学",
         "theme_color": "#DC2626",
         "figures": [
-            ("苏轼", "中国文学大家", "以豪放与旷达拓展诗文边界。", "avatars/lit-sushi.svg"),
-            ("屈原", "中国文学源头代表", "以楚辞传统塑造抒情高峰。", "avatars/lit-quyuan.svg"),
+            ("苏轼", "中国文学大家", "以豪放与旷达拓展诗文边界。", "portraits/lit-sushi.jpg"),
+            ("屈原", "中国文学源头代表", "以楚辞传统塑造抒情高峰。", "portraits/lit-quyuan.jpg"),
             ("莎士比亚", "戏剧大师", "把复杂人性放上舞台。", "portraits/lit-shakespeare.jpg"),
         ],
     },
@@ -353,3 +353,4 @@ DEFAULT_SENSITIVE_WORDS = [
     "色情",
     "暴力",
 ]
+

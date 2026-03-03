@@ -1,6 +1,6 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 
-{% block title %}{{ subject.name_zh }} · 课程目录{% endblock %}
+{% block title %}{{ subject.name_zh }} · 二级课程目录{% endblock %}
 
 {% block body_class %}hub-page{% endblock %}
 
@@ -29,7 +29,11 @@
     </button>
     {% endfor %}
 </section>
-<p class="coverflow-tip">Mouse Wheel / ← / → 切换卡牌，点击中央卡进入下一层。</p>
+<div class="coverflow-mobile-nav" aria-label="目录切换">
+    <button class="deck-nav-btn" type="button" data-deck-nav="prev" aria-label="上一张">◀</button>
+    <button class="deck-nav-btn" type="button" data-deck-nav="next" aria-label="下一张">▶</button>
+</div>
+<p class="coverflow-tip">鼠标滚轮 / 方向键 / 手机左右滑动切换，点击中央卡进入下一层。</p>
 </section>
 {% endblock %}
 

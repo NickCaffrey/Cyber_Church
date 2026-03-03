@@ -28,7 +28,11 @@
     </button>
     {% endfor %}
 </section>
-<p class="coverflow-tip">Mouse Wheel / ← / → 切换卡牌，点击中央卡确认接入。</p>
+<div class="coverflow-mobile-nav" aria-label="目录切换">
+    <button class="deck-nav-btn" type="button" data-deck-nav="prev" aria-label="上一张">◀</button>
+    <button class="deck-nav-btn" type="button" data-deck-nav="next" aria-label="下一张">▶</button>
+</div>
+<p class="coverflow-tip">鼠标滚轮 / 方向键 / 手机左右滑动切换，点击中央卡确认接入。</p>
 </section>
 {% endblock %}
 

@@ -1,15 +1,27 @@
 (() => {
     const deck = document.querySelector(".node-grid");
     const buttons = Array.from(document.querySelectorAll(".node-btn[data-target]"));
+    const navButtons = Array.from(document.querySelectorAll(".deck-nav-btn[data-deck-nav]"));
     const fx = document.getElementById("screenFx");
 
     if (!deck || buttons.length === 0) {
         return;
     }
 
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
     let audioCtx;
     let activeIndex = Math.max(0, buttons.findIndex((item) => !(item.disabled || item.classList.contains("disabled"))));
     let wheelLock = false;
+    let touchActive = false;
+    let touchHorizontal = false;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchCurrentX = 0;
+    let touchStepsTriggered = 0;
+
+    const SWIPE_THRESHOLD_PX = 62;
+    const SWIPE_COMMIT_PX = 38;
 
     function beep(freq = 95, duration = 0.05, gainValue = 0.02, type = "square") {
         try {
@@ -115,43 +127,56 @@
         }
     }
 
+    function handleCardSelect(button, index) {
+        if (button.classList.contains("disabled") || button.disabled) {
+            beep(42, 0.08, 0.02, "triangle");
+            return;
+        }
+
+        if (index !== activeIndex) {
+            setActive(index);
+            return;
+        }
+
+        flickerTo(button.dataset.target || "");
+    }
+
     buttons.forEach((button, index) => {
-        button.addEventListener("mouseenter", () => {
-            if (index !== activeIndex) {
-                setActive(index, false);
-            }
-            beep(82, 0.03, 0.01, "square");
-        });
+        if (canHover) {
+            button.addEventListener("mouseenter", () => {
+                if (index !== activeIndex) {
+                    setActive(index, false);
+                }
+                beep(82, 0.03, 0.01, "square");
+            });
 
-        button.addEventListener("mousemove", (event) => {
-            if (index !== activeIndex) {
-                return;
-            }
-            const rect = button.getBoundingClientRect();
-            const x = (event.clientX - rect.left) / rect.width - 0.5;
-            const y = (event.clientY - rect.top) / rect.height - 0.5;
-            button.style.setProperty("--hover-rot-y", `${x * 8}deg`);
-            button.style.setProperty("--hover-rot-x", `${-y * 7}deg`);
-        });
+            button.addEventListener("mousemove", (event) => {
+                if (index !== activeIndex) {
+                    return;
+                }
+                const rect = button.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                button.style.setProperty("--hover-rot-y", `${x * 8}deg`);
+                button.style.setProperty("--hover-rot-x", `${-y * 7}deg`);
+            });
 
-        button.addEventListener("mouseleave", () => {
-            resetHoverTilt(button);
-        });
+            button.addEventListener("mouseleave", () => {
+                resetHoverTilt(button);
+            });
+        }
 
         button.addEventListener("click", (event) => {
             event.preventDefault();
+            handleCardSelect(button, index);
+        });
+    });
 
-            if (button.classList.contains("disabled") || button.disabled) {
-                beep(42, 0.08, 0.02, "triangle");
-                return;
-            }
-
-            if (index !== activeIndex) {
-                setActive(index);
-                return;
-            }
-
-            flickerTo(button.dataset.target || "");
+    navButtons.forEach((button) => {
+        button.addEventListener("click", (event) => {
+            event.preventDefault();
+            const direction = button.dataset.deckNav === "next" ? 1 : -1;
+            setActive(activeIndex + direction);
         });
     });
 
@@ -176,6 +201,86 @@
         },
         { passive: false }
     );
+
+    deck.addEventListener(
+        "touchstart",
+        (event) => {
+            if (event.touches.length !== 1) {
+                touchActive = false;
+                touchHorizontal = false;
+                return;
+            }
+            const touch = event.touches[0];
+            touchActive = true;
+            touchHorizontal = false;
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+            touchCurrentX = touch.clientX;
+            touchStepsTriggered = 0;
+        },
+        { passive: true }
+    );
+
+    deck.addEventListener(
+        "touchmove",
+        (event) => {
+            if (!touchActive || event.touches.length !== 1) {
+                return;
+            }
+
+            const touch = event.touches[0];
+            const dx = touch.clientX - touchStartX;
+            const dy = touch.clientY - touchStartY;
+            touchCurrentX = touch.clientX;
+
+            if (!touchHorizontal) {
+                if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+                    return;
+                }
+                if (Math.abs(dx) <= Math.abs(dy)) {
+                    touchActive = false;
+                    return;
+                }
+                touchHorizontal = true;
+            }
+
+            event.preventDefault();
+            const effectiveDx = touchCurrentX - touchStartX;
+            const targetSteps = Math.floor(Math.abs(effectiveDx) / SWIPE_THRESHOLD_PX);
+            if (targetSteps <= touchStepsTriggered) {
+                return;
+            }
+
+            const pending = targetSteps - touchStepsTriggered;
+            const direction = effectiveDx < 0 ? 1 : -1;
+            setActive(activeIndex + direction * pending);
+            touchStepsTriggered = targetSteps;
+        },
+        { passive: false }
+    );
+
+    function resetTouchState() {
+        touchActive = false;
+        touchHorizontal = false;
+        touchStartX = 0;
+        touchStartY = 0;
+        touchCurrentX = 0;
+        touchStepsTriggered = 0;
+    }
+
+    deck.addEventListener("touchend", () => {
+        if (touchActive && touchHorizontal && touchStepsTriggered === 0) {
+            const totalDx = touchCurrentX - touchStartX;
+            if (Math.abs(totalDx) >= SWIPE_COMMIT_PX) {
+                setActive(activeIndex + (totalDx < 0 ? 1 : -1));
+            }
+        }
+        resetTouchState();
+    });
+
+    deck.addEventListener("touchcancel", () => {
+        resetTouchState();
+    });
 
     window.addEventListener("keydown", (event) => {
         if (event.target instanceof HTMLElement) {
