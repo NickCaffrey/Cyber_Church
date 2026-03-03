@@ -6,8 +6,8 @@
 
 {% block content %}
 <section class="terminal-panel">
-    <h1>赛博祭坛：期末飞升模拟器</h1>
-    <p class="terminal-sub">第一层：学科矩阵。滚轮或左右方向键切换，点击中央卡进入课程栈。</p>
+    <h1>赛博神坛</h1>
+    <p class="terminal-sub">第一层：学科矩阵。滚轮 / 方向键 / 手机左右滑动切换，点击中央卡进入课程栈。</p>
 </section>
 
 <section class="coverflow-wrap">
@@ -24,7 +24,7 @@
         <span class="node-chip">[ NODE.ID: {{ subject.slug|upper }}-{{ '%02d'|format(loop.index) }} ]</span>
         <span class="node-glyph">{{ subject.label[:1] }}</span>
         <span class="node-title">{{ subject.label }}</span>
-        <span class="node-meta">[/// 数据模块：{{ subject.course_count }} 载入中 ]</span>
+        <span class="node-meta">课程数：{{ subject.course_count }}</span>
     </button>
     {% endfor %}
 </section>
@@ -32,7 +32,6 @@
     <button class="deck-nav-btn" type="button" data-deck-nav="prev" aria-label="上一张">◀</button>
     <button class="deck-nav-btn" type="button" data-deck-nav="next" aria-label="下一张">▶</button>
 </div>
-<p class="coverflow-tip">鼠标滚轮 / 方向键 / 手机左右滑动切换，点击中央卡确认接入。</p>
 </section>
 {% endblock %}
 

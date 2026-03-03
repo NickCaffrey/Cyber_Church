@@ -53,7 +53,7 @@
         },
     };
 
-    const SLOT_COUNT = 6;
+    const SLOT_COUNT = 3;
 
     const stateKey = `altar_state_${categorySlug}`;
     const defaultState = {
@@ -357,6 +357,33 @@
         setTimeout(() => layer.remove(), 2400);
     }
 
+    function spawnBrainBarrage() {
+        const layer = document.createElement("div");
+        layer.className = "barrage-layer brain-barrage";
+
+        const count = 84;
+        for (let i = 0; i < count; i += 1) {
+            const tag = document.createElement("span");
+            tag.className = "brain-tag";
+            tag.textContent = "已自动长到你的大脑";
+            tag.style.setProperty("--left", `${Math.random() * 100}%`);
+            tag.style.setProperty("--top", `${Math.random() * 100}%`);
+            tag.style.setProperty("--dur", `${1.45 + Math.random() * 1.05}s`);
+            tag.style.setProperty("--delay", `${Math.random() * 0.34}s`);
+            tag.style.setProperty("--rot", `${-11 + Math.random() * 22}deg`);
+            tag.style.setProperty("--size", `${1 + Math.random() * 0.72}rem`);
+            layer.appendChild(tag);
+        }
+
+        document.body.appendChild(layer);
+        root.classList.remove("brain-rain-on");
+        void root.offsetWidth;
+        root.classList.add("brain-rain-on");
+
+        setTimeout(() => root.classList.remove("brain-rain-on"), 980);
+        setTimeout(() => layer.remove(), 2400);
+    }
+
     function pointFrame(point, scale = 1) {
         return `translate3d(${point.x}px, ${point.y}px, 0) translate(-50%, -50%) scale(${scale})`;
     }
@@ -398,6 +425,7 @@
         };
 
         triggerBrainExtractionFx();
+        spawnBrainBarrage();
         playTone({ freq: 410, duration: 0.06, gainValue: 0.032, type: "sawtooth" });
 
         animateNode(

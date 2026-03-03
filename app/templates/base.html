@@ -16,7 +16,7 @@
 
 <header class="site-header">
     <div class="container nav-wrap">
-        <a class="logo" href="{{ url_for('pages.index') }}">CYBER ALTAR // FINALS ASCENSION</a>
+        <a class="logo" href="{{ url_for('pages.index') }}">Cyber Church</a>
         <nav class="site-nav">
             <a class="nav-tab" href="{{ url_for('pages.index') }}">
                 <span class="nav-icon">◍</span>
@@ -38,17 +38,6 @@
     {% block content %}{% endblock %}
 </main>
 
-<aside class="global-muyu chamfer" aria-live="polite">
-    <button id="globalMuyuBtn" class="global-muyu-btn" type="button" aria-label="敲赛博木鱼">
-        <img class="global-muyu-fish" src="{{ url_for('static', filename='assets/muyu-main.avif') }}" alt="木鱼贴图">
-        <img class="global-muyu-mallet" src="{{ url_for('static', filename='assets/muyu-mallet.svg') }}" alt="" aria-hidden="true">
-        <span class="muyu-btn-ring" aria-hidden="true"></span>
-    </button>
-    <div class="global-muyu-meta">智慧值 <strong id="globalMuyuCount">0</strong></div>
-    <div id="globalMuyuToast" class="global-muyu-toast">智慧 +1</div>
-</aside>
-
-<script src="{{ url_for('static', filename='js/muyu_widget.js') }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
