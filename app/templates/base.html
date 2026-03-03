@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}赛博祭坛：期末飞升模拟器{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<div id="screenFx" class="screen-fx" aria-hidden="true"></div>
+<div class="scanline-mask" aria-hidden="true"></div>
+
+<header class="site-header">
+    <div class="container nav-wrap">
+        <a class="logo" href="{{ url_for('pages.index') }}">CYBER ALTAR // FINALS ASCENSION</a>
+        <nav class="site-nav">
+            <a class="nav-tab" href="{{ url_for('pages.index') }}">
+                <span class="nav-icon">◍</span>
+                <span>节点</span>
+            </a>
+            <a class="nav-tab" href="{{ url_for('pages.pray_new') }}">
+                <span class="nav-icon">✦</span>
+                <span>祈祷</span>
+            </a>
+            <a class="nav-tab" href="{{ url_for('pages.wall') }}">
+                <span class="nav-icon">▦</span>
+                <span>祈愿墙</span>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main class="container main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<aside class="global-muyu chamfer" aria-live="polite">
+    <button id="globalMuyuBtn" class="global-muyu-btn" type="button" aria-label="敲赛博木鱼">
+        <img class="global-muyu-fish" src="{{ url_for('static', filename='assets/muyu-main.avif') }}" alt="木鱼贴图">
+        <img class="global-muyu-mallet" src="{{ url_for('static', filename='assets/muyu-mallet.svg') }}" alt="" aria-hidden="true">
+        <span class="muyu-btn-ring" aria-hidden="true"></span>
+    </button>
+    <div class="global-muyu-meta">智慧值 <strong id="globalMuyuCount">0</strong></div>
+    <div id="globalMuyuToast" class="global-muyu-toast">智慧 +1</div>
+</aside>
+
+<script src="{{ url_for('static', filename='js/muyu_widget.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,31 @@
+﻿{% extends "base.html" %}
+
+{% block title %}赛博祭坛：节点入口{% endblock %}
+
+{% block body_class %}hub-page{% endblock %}
+
+{% block content %}
+<section class="terminal-panel">
+    <h1>赛博祭坛：期末飞升模拟器</h1>
+    <p class="terminal-sub">选择学科节点，接入对应神明法相。</p>
+</section>
+
+<section class="node-grid">
+    {% for category in categories %}
+    {% set enabled = category.founder is not none %}
+    <button
+        class="node-btn {% if not enabled %}disabled{% endif %}"
+        data-target="{{ url_for('pages.node_founder', category_slug=category.slug) }}"
+        {% if not enabled %}disabled{% endif %}
+        type="button"
+    >
+        <span class="node-title">[ {{ category.label }} ]</span>
+        <span class="node-meta">{{ category.subject_names|join(' / ') if category.subject_names else 'N/A' }}</span>
+    </button>
+    {% endfor %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/hub.js') }}"></script>
+{% endblock %}

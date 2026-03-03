@@ -1,0 +1,20 @@
+﻿{% extends "base.html" %}
+
+{% block title %}{{ subject.name_zh }} · 赛博祭坛{% endblock %}
+
+{% block content %}
+<section class="panel compact-panel">
+    <h1>{{ subject.name_zh }}</h1>
+    <p class="muted">选择人物，点击进入。</p>
+</section>
+
+<section class="figure-grid simple-grid">
+    {% for figure in subject.figures %}
+    <a class="figure-card figure-link" style="--theme: {{ subject.theme_color }};" href="{{ url_for('pages.figure_detail', subject_slug=subject.slug, figure_id=figure.id) }}">
+        <img class="avatar-photo" src="{{ url_for('static', filename=figure.avatar_url) }}" alt="{{ figure.name }}">
+        <h2>{{ figure.name }}</h2>
+        <p class="mini">{{ figure.title }}</p>
+    </a>
+    {% endfor %}
+</section>
+{% endblock %}

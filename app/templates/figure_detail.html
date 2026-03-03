@@ -1,0 +1,32 @@
+﻿{% extends "base.html" %}
+
+{% block title %}{{ figure.name }} · {{ subject.name_zh }}{% endblock %}
+
+{% block content %}
+<section class="panel figure-detail-panel" style="--theme: {{ subject.theme_color }};" data-figure-id="{{ figure.id }}">
+    <div class="figure-detail-head">
+        <img class="detail-avatar" src="{{ url_for('static', filename=figure.avatar_url) }}" alt="{{ figure.name }}">
+        <div>
+            <h1>{{ figure.name }}</h1>
+            <p class="muted">{{ figure.title }}</p>
+        </div>
+    </div>
+
+    <div class="tribute-board">
+        <div class="tribute-item">鲜花 <strong id="flowerCount">{{ figure.flower_count }}</strong></div>
+        <div class="tribute-item">脑子 <strong id="brainCount">{{ figure.brain_purchase_count }}</strong></div>
+    </div>
+
+    <div class="hero-actions">
+        <button class="btn btn-primary" id="flowerBtn" type="button">送花</button>
+        <button class="btn btn-secondary" id="brainBtn" type="button">购买脑子</button>
+        <a class="btn btn-ghost" href="{{ url_for('pages.altar', subject_slug=subject.slug) }}">返回</a>
+    </div>
+
+    <p id="tributeMessage" class="form-message" role="status"></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/figure_detail.js') }}"></script>
+{% endblock %}

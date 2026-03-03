@@ -1,0 +1,43 @@
+﻿{% extends "base.html" %}
+
+{% block title %}祈祷 · 赛博祭坛{% endblock %}
+
+{% block content %}
+<section class="panel form-panel">
+    <h1>祈祷</h1>
+
+    <form id="prayerForm" class="prayer-form">
+        <label>
+            学科
+            <select name="subject_slug" required>
+                {% for subject in subjects %}
+                <option value="{{ subject.slug }}" {% if selected_subject and selected_subject.slug == subject.slug %}selected{% endif %}>{{ subject.name_zh }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            昵称（可选）
+            <input type="text" name="nickname" maxlength="30" placeholder="例如：熬夜战神">
+        </label>
+
+        <label>
+            祈祷内容
+            <textarea name="content" rows="6" maxlength="300" placeholder="写下你的愿望" required></textarea>
+        </label>
+
+        <label class="checkbox-line">
+            <input type="checkbox" name="ack_disclaimer" value="1" required>
+            我已知悉基本规则
+        </label>
+
+        <button class="btn btn-primary" type="submit">提交</button>
+    </form>
+
+    <p id="formMessage" class="form-message" role="status"></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pray.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,27 @@
+﻿{% extends "base.html" %}
+
+{% block title %}后台登录 · 赛博祭坛{% endblock %}
+
+{% block content %}
+<section class="admin-login-panel">
+    <h1>后台登录</h1>
+    <p>仅管理员可进行审核与敏感词维护。</p>
+
+    <form method="post" class="admin-login-form">
+        <input type="hidden" name="next" value="{{ next_url }}">
+        <label>
+            用户名
+            <input type="text" name="username" required>
+        </label>
+        <label>
+            密码
+            <input type="password" name="password" required>
+        </label>
+        <button class="btn btn-primary" type="submit">登录</button>
+    </form>
+
+    {% if error %}
+    <p class="form-message error">{{ error }}</p>
+    {% endif %}
+</section>
+{% endblock %}

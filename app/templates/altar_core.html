@@ -1,0 +1,109 @@
+﻿{% extends "base.html" %}
+
+{% block title %}{{ category.label }} · 核心祭坛{% endblock %}
+
+{% block body_class %}core-page{% endblock %}
+
+{% block content %}
+<section
+    id="coreAltar"
+    class="core-altar"
+    data-category-slug="{{ category.slug }}"
+    data-figure-id="{{ founder.id }}"
+    data-founder-name="{{ founder.name }}"
+    data-icon-brain="{{ url_for('static', filename='assets/icon-brain.svg') }}"
+    data-icon-floppy="{{ url_for('static', filename='assets/icon-floppy.svg') }}"
+    data-icon-amulet="{{ url_for('static', filename='assets/icon-amulet.svg') }}"
+>
+    <header class="altar-topbar">
+        <div class="title-stack">
+            <h1>{{ category.label }}</h1>
+            <p class="stack-sub">Cyber Ritual Terminal</p>
+        </div>
+
+        <div id="sanityPanel" class="sanity-panel chamfer">
+            <div class="sanity-head">
+                <span class="sanity-icon">⎔</span>
+                <span>理智值 / SANITY</span>
+            </div>
+            <div class="sanity-row">
+                <strong id="sanityValue">0</strong>
+                <span class="sanity-max">/999</span>
+            </div>
+            <div class="sanity-gauge" role="img" aria-label="理智值仪表">
+                <div id="sanityGaugeBar" class="sanity-gauge-bar"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="deity-zone">
+        <div id="deityDropZone" class="deity-frame chamfer" aria-label="献祭区">
+            <div class="holo-grid" aria-hidden="true"></div>
+            <img id="deityImage" src="{{ url_for('static', filename=founder.avatar_url) }}" alt="{{ founder.name }}">
+            <div class="holo-base" aria-hidden="true"></div>
+            <div class="deity-badge">{{ founder.name }} // {{ founder.title }}</div>
+            <div id="floatLayer" class="float-layer"></div>
+        </div>
+        <p class="drop-hint"><span class="drag-icon">⌖↘</span> 拖拽祭品到神像上完成献祭</p>
+    </section>
+
+    <section class="altar-bottom">
+        <div class="knock-panel chamfer">
+            <button id="knockBtn" class="knock-btn" type="button">
+                <span class="knock-visual">
+                    <img class="knock-fish" src="{{ url_for('static', filename='assets/muyu-main.avif') }}" alt="赛博木鱼">
+                    <img class="knock-mallet" src="{{ url_for('static', filename='assets/muyu-mallet.svg') }}" alt="" aria-hidden="true">
+                    <span class="knock-hit-text" aria-hidden="true">智慧 +1</span>
+                    <span class="knock-glow" aria-hidden="true"></span>
+                </span>
+                <span class="knock-label">[ SPACE ] 赛博木鱼</span>
+                <span class="knock-tip">点击按钮或敲击空格键</span>
+            </button>
+        </div>
+
+        <div class="inventory-panel chamfer">
+            <h2>已购祭品</h2>
+            <div id="inventoryZone" class="inventory-zone"></div>
+        </div>
+    </section>
+
+    <section class="shop-panel chamfer">
+        <h2>黑市货架</h2>
+        <div class="shop-grid">
+            <article class="shop-item chamfer">
+                <div class="item-art brain-art" aria-hidden="true">
+                    <img src="{{ url_for('static', filename='assets/icon-brain.svg') }}" alt="">
+                </div>
+                <h3>{{ founder.name }}之脑</h3>
+                <p>售价：50 理智</p>
+                <button class="buy-btn" data-item="brain" data-cost="50" type="button">购买</button>
+            </article>
+            <article class="shop-item chamfer">
+                <div class="item-art floppy-art" aria-hidden="true">
+                    <img src="{{ url_for('static', filename='assets/icon-floppy.svg') }}" alt="">
+                </div>
+                <h3>量子速读软盘</h3>
+                <p>售价：100 理智</p>
+                <button class="buy-btn" data-item="floppy" data-cost="100" type="button">购买</button>
+            </article>
+            <article class="shop-item chamfer">
+                <div class="item-art amulet-art" aria-hidden="true">
+                    <img src="{{ url_for('static', filename='assets/icon-amulet.svg') }}" alt="">
+                </div>
+                <h3>终极免死金牌</h3>
+                <p>售价：500 理智</p>
+                <button class="buy-btn" data-item="amulet" data-cost="500" type="button">购买</button>
+            </article>
+        </div>
+    </section>
+
+    <p id="blessingMsg" class="blessing-msg" role="status"></p>
+    <div id="fireworksLayer" class="fireworks-layer" aria-hidden="true"></div>
+</section>
+
+<script id="floatLinesData" type="application/json">{{ float_lines | tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/core_altar.js') }}"></script>
+{% endblock %}

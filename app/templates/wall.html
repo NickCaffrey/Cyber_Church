@@ -1,0 +1,49 @@
+﻿{% extends "base.html" %}
+
+{% block title %}祈愿墙 · 赛博祭坛{% endblock %}
+
+{% block content %}
+<section class="wall-head">
+    <h1>祈愿墙</h1>
+    <p>左侧看最新动态，右侧看热门共鸣。所有内容默认匿名展示。</p>
+    <div class="toolbar">
+        <label for="subjectFilter">按学科筛选</label>
+        <select id="subjectFilter">
+            <option value="">全部学科</option>
+            {% for subject in subjects %}
+            <option value="{{ subject.slug }}">{{ subject.name_zh }}</option>
+            {% endfor %}
+        </select>
+        <a class="btn btn-secondary" href="{{ url_for('pages.pray_new') }}">我也要祈祷</a>
+    </div>
+</section>
+
+<section class="wall-grid">
+    <div class="wall-column">
+        <h2>最新祈愿</h2>
+        <div id="latestList" class="prayer-list"></div>
+    </div>
+    <div class="wall-column">
+        <h2>热门祈愿</h2>
+        <div id="hotList" class="prayer-list"></div>
+    </div>
+</section>
+
+<template id="prayerTpl">
+    <article class="prayer-card">
+        <div class="prayer-meta">
+            <span class="subject"></span>
+            <span class="time"></span>
+        </div>
+        <p class="content"></p>
+        <div class="prayer-footer">
+            <span class="nickname"></span>
+            <button class="like-btn" type="button">点赞 <strong class="count">0</strong></button>
+        </div>
+    </article>
+</template>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/wall.js') }}"></script>
+{% endblock %}
