@@ -7,22 +7,28 @@
 {% block content %}
 <section class="terminal-panel">
     <h1>赛博祭坛：期末飞升模拟器</h1>
-    <p class="terminal-sub">选择学科节点，接入对应神明法相。</p>
+    <p class="terminal-sub">第一层：学科矩阵。滚轮或左右方向键切换，点击中央卡进入课程栈。</p>
 </section>
 
+<section class="coverflow-wrap">
 <section class="node-grid">
-    {% for category in categories %}
-    {% set enabled = category.founder is not none %}
+    {% for subject in subjects %}
     <button
-        class="node-btn {% if not enabled %}disabled{% endif %}"
-        data-target="{{ url_for('pages.node_founder', category_slug=category.slug) }}"
-        {% if not enabled %}disabled{% endif %}
+        class="node-btn {% if not subject.enabled %}disabled{% endif %}"
+        data-target="{{ url_for('pages.subject_courses', subject_slug=subject.slug) }}"
+        data-node-id="{{ subject.slug|upper }}-{{ '%02d'|format(loop.index) }}"
+        data-index="{{ loop.index0 }}"
+        {% if not subject.enabled %}disabled{% endif %}
         type="button"
     >
-        <span class="node-title">[ {{ category.label }} ]</span>
-        <span class="node-meta">{{ category.subject_names|join(' / ') if category.subject_names else 'N/A' }}</span>
+        <span class="node-chip">[ NODE.ID: {{ subject.slug|upper }}-{{ '%02d'|format(loop.index) }} ]</span>
+        <span class="node-glyph">{{ subject.label[:1] }}</span>
+        <span class="node-title">{{ subject.label }}</span>
+        <span class="node-meta">[/// 数据模块：{{ subject.course_count }} 载入中 ]</span>
     </button>
     {% endfor %}
+</section>
+<p class="coverflow-tip">Mouse Wheel / ← / → 切换卡牌，点击中央卡确认接入。</p>
 </section>
 {% endblock %}
 

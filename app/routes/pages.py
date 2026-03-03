@@ -1,8 +1,8 @@
-﻿import random
+import random
 
 from flask import Blueprint, abort, render_template, request
 
-from ..constants import CATEGORY_FLOAT_LINES, CATEGORY_NODES, ORACLE_LINES
+from ..constants import CATEGORY_FLOAT_LINES, CATEGORY_NODES, ORACLE_LINES, SUBJECT_MENU
 from ..models import Figure, Subject
 
 
@@ -23,27 +23,69 @@ def get_figure_or_404(subject_id: int, figure_id: int):
     return figure
 
 
-def build_category_payload():
+def build_subject_hub_payload():
+    subject_map = {item.slug: item for item in Subject.query.order_by(Subject.id.asc()).all()}
+    course_count_map = {}
+    for node in CATEGORY_NODES:
+        slug = node.get("subject_slug")
+        if not slug:
+            continue
+        course_count_map[slug] = course_count_map.get(slug, 0) + 1
+
+    result = []
+    for item in SUBJECT_MENU:
+        result.append(
+            {
+                "slug": item["slug"],
+                "label": item["label"],
+                "course_count": course_count_map.get(item["slug"], 0),
+                "enabled": item["slug"] in subject_map and course_count_map.get(item["slug"], 0) > 0,
+            }
+        )
+    return result
+
+
+def _pick_founder(figures, figure_names):
+    if not figures:
+        return None
+
+    for target_name in figure_names:
+        candidate = next((item for item in figures if item.name == target_name and item.avatar_url), None)
+        if candidate:
+            return candidate
+
+    for target_name in figure_names:
+        candidate = next((item for item in figures if item.name == target_name), None)
+        if candidate:
+            return candidate
+
+    return next((item for item in figures if item.avatar_url), figures[0])
+
+
+def build_category_payload(subject_slug=None):
     subject_map = {item.slug: item for item in Subject.query.order_by(Subject.id.asc()).all()}
     categories = []
 
     for node in CATEGORY_NODES:
-        subjects = [subject_map[slug] for slug in node["subject_slugs"] if slug in subject_map]
+        node_subject_slug = node.get("subject_slug")
+        if not node_subject_slug:
+            continue
+        if subject_slug and node_subject_slug != subject_slug:
+            continue
 
-        figures = []
-        for subject in subjects:
-            figures.extend(subject.figures)
-
-        founder = next((item for item in figures if item.avatar_url), None)
-        if founder is None and figures:
-            founder = figures[0]
+        subject = subject_map.get(node_subject_slug)
+        subjects = [subject] if subject else []
+        figures = list(subject.figures) if subject else []
+        founder = _pick_founder(figures, node.get("figure_names", []))
 
         categories.append(
             {
                 "slug": node["slug"],
                 "label": node["label"],
+                "subject_slug": node_subject_slug,
                 "subjects": subjects,
-                "subject_names": [subject.name_zh for subject in subjects],
+                "subject_names": [item.name_zh for item in subjects],
+                "figure_names": node.get("figure_names", []),
                 "founder": founder,
             }
         )
@@ -60,8 +102,17 @@ def get_category_or_404(category_slug: str):
 
 @bp.route("/")
 def index():
-    categories = build_category_payload()
-    return render_template("index.html", categories=categories)
+    subjects = build_subject_hub_payload()
+    return render_template("index.html", subjects=subjects)
+
+
+@bp.route("/subject/<subject_slug>/courses")
+def subject_courses(subject_slug):
+    subject = get_subject_or_404(subject_slug)
+    courses = build_category_payload(subject_slug=subject_slug)
+    if not courses:
+        abort(404)
+    return render_template("subject_courses.html", subject=subject, courses=courses)
 
 
 @bp.route("/node/<category_slug>")

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ subject.name_zh }} · 课程目录{% endblock %}
+
+{% block body_class %}hub-page{% endblock %}
+
+{% block content %}
+<section class="terminal-panel">
+    <h1>{{ subject.name_zh }} · 二级课程目录</h1>
+    <p class="terminal-sub">第二层：课程卡牌栈。选中课程后进入代表人物仪式。</p>
+</section>
+
+<section class="coverflow-wrap">
+<section class="node-grid">
+    {% for course in courses %}
+    {% set enabled = course.founder is not none %}
+    <button
+        class="node-btn {% if not enabled %}disabled{% endif %}"
+        data-target="{{ url_for('pages.node_founder', category_slug=course.slug) }}"
+        data-node-id="{{ subject.slug|upper }}-COURSE-{{ '%02d'|format(loop.index) }}"
+        data-index="{{ loop.index0 }}"
+        {% if not enabled %}disabled{% endif %}
+        type="button"
+    >
+        <span class="node-chip">[ NODE.ID: {{ subject.slug|upper }}-COURSE-{{ '%02d'|format(loop.index) }} ]</span>
+        <span class="node-glyph">{{ course.label[:1] }}</span>
+        <span class="node-title">{{ course.label }}</span>
+        <span class="node-meta">[/// 对应先贤：{{ course.figure_names|join(' / ') }} ]</span>
+    </button>
+    {% endfor %}
+</section>
+<p class="coverflow-tip">Mouse Wheel / ← / → 切换卡牌，点击中央卡进入下一层。</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/hub.js') }}"></script>
+{% endblock %}

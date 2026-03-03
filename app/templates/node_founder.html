@@ -5,13 +5,14 @@
 {% block body_class %}founder-page{% endblock %}
 
 {% block content %}
-<section class="founder-stage" data-target="{{ url_for('pages.altar_core', category_slug=category.slug) }}">
+<section class="founder-stage holo-deck-panel" data-target="{{ url_for('pages.altar_core', category_slug=category.slug) }}">
+    <div class="stage-chip">[ COURSE.NODE: {{ category.slug|upper }} ]</div>
     <div class="founder-portrait-wrap">
         <img class="founder-portrait" src="{{ url_for('static', filename=founder.avatar_url) }}" alt="{{ founder.name }}">
     </div>
     <div class="founder-caption">
         <h1>{{ founder.name }}</h1>
-        <p>{{ founder.title }}</p>
+        <p>{{ category.label }} · {{ founder.title }}</p>
     </div>
     <button id="connectBtn" class="connect-btn" type="button">Press [ENTER] to Connect...</button>
 </section>

@@ -1,12 +1,13 @@
-﻿SUBJECT_SEED_DATA = [
+SUBJECT_SEED_DATA = [
     {
         "slug": "math",
         "name_zh": "数学",
         "theme_color": "#14B8A6",
         "figures": [
-            ("欧几里得", "几何学奠基者", "以定义与公理搭建理性世界。", "portraits/math-euclid.jpg"),
-            ("牛顿", "微积分共创者", "让变化可被计算与预测。", "portraits/math-newton.jpg"),
-            ("高斯", "数学王子", "把复杂问题压缩成优雅结论。", "portraits/math-gauss.jpg"),
+            ("牛顿", "微积分共创者", "把连续变化写进可计算的公式。", "portraits/math-newton.jpg"),
+            ("莱布尼茨", "微积分共创者", "用符号系统让求导与积分更高效。", "avatars/math-leibniz.svg"),
+            ("高斯", "线性代数奠基代表", "把复杂结构压缩成优雅定理。", "portraits/math-gauss.jpg"),
+            ("拉普拉斯", "概率论与数理统计先驱", "把不确定性转成可推断的分布。", "avatars/math-laplace.svg"),
         ],
     },
     {
@@ -14,19 +15,10 @@
         "name_zh": "物理",
         "theme_color": "#F97316",
         "figures": [
-            ("伽利略", "近代科学先驱", "让实验成为真理的裁判。", "portraits/physics-galileo.jpg"),
+            ("伽利略", "经典力学先驱", "让实验成为验证物理规律的核心。", "portraits/physics-galileo.jpg"),
             ("牛顿", "经典力学奠基者", "从苹果到行星，一条定律贯通。", "portraits/physics-newton.jpg"),
-            ("爱因斯坦", "相对论开创者", "时空并非舞台，而是主角。", "portraits/physics-einstein.jpg"),
-        ],
-    },
-    {
-        "slug": "chemistry",
-        "name_zh": "化学",
-        "theme_color": "#10B981",
-        "figures": [
-            ("拉瓦锡", "近代化学之父", "定量分析让化学告别炼金术。", "portraits/chem-lavoisier.jpg"),
-            ("门捷列夫", "元素周期律提出者", "把元素排列成可预言的秩序。", "portraits/chem-mendeleev.jpg"),
-            ("居里夫人", "放射性研究先驱", "在未知领域持续发光。", "portraits/chem-curie.jpg"),
+            ("麦克斯韦", "电磁学大成者", "把电与磁统一成优雅方程组。", "avatars/physics-maxwell.svg"),
+            ("薛定谔", "波动力学创始人", "用波函数刻画微观世界。", "avatars/physics-schrodinger.svg"),
         ],
     },
     {
@@ -34,9 +26,32 @@
         "name_zh": "计算机",
         "theme_color": "#0EA5E9",
         "figures": [
-            ("图灵", "计算理论奠基者", "把思考形式化为算法。", "portraits/cs-turing.jpg"),
-            ("冯·诺依曼", "现代计算机体系先驱", "程序与数据共处一体。", "portraits/cs-vonneumann.jpg"),
-            ("Donald Knuth", "算法艺术家", "代码应同时追求正确与优雅。", "portraits/cs-knuth.jpg"),
+            ("丹尼斯·里奇", "C 语言之父", "用简洁而强大的语言影响系统编程。", "avatars/cs-ritchie.svg"),
+            ("Donald Knuth", "算法大师", "代码既要正确，也要优雅。", "portraits/cs-knuth.jpg"),
+            ("冯·诺依曼", "现代计算机体系先驱", "程序与数据共享存储结构。", "portraits/cs-vonneumann.jpg"),
+            ("林纳斯·托瓦兹", "Linux 之父", "开放协作让系统工程持续进化。", "avatars/cs-linus.svg"),
+            ("温特·瑟夫", "互联网先驱", "推动 TCP/IP 让网络互联成为现实。", "avatars/cs-vintcerf.svg"),
+        ],
+    },
+    {
+        "slug": "ee",
+        "name_zh": "电子信息",
+        "theme_color": "#8B5CF6",
+        "figures": [
+            ("基尔霍夫", "电路定律提出者", "用节点与回路定律读懂电路。", "avatars/ee-kirchhoff.svg"),
+            ("肖克利", "晶体管先驱", "半导体器件开启电子时代。", "avatars/ee-shockley.svg"),
+            ("傅里叶", "谐波分析奠基人", "把复杂信号拆成频域语言。", "avatars/ee-fourier.svg"),
+            ("香农", "信息论之父", "用比特定义通信系统极限。", "avatars/ee-shannon.svg"),
+        ],
+    },
+    {
+        "slug": "chemistry",
+        "name_zh": "化学",
+        "theme_color": "#10B981",
+        "figures": [
+            ("门捷列夫", "元素周期表发现者", "把元素排成可预言的秩序。", "portraits/chem-mendeleev.jpg"),
+            ("凯库勒", "有机化学关键奠基者", "提出苯环结构，重塑有机化学。", "avatars/chem-kekule.svg"),
+            ("吉布斯", "化学热力学奠基人", "用自由能连接平衡与反应方向。", "avatars/chem-gibbs.svg"),
         ],
     },
     {
@@ -44,9 +59,8 @@
         "name_zh": "经济学",
         "theme_color": "#EAB308",
         "figures": [
-            ("亚当·斯密", "古典经济学代表", "观察市场与分工的长期规律。", "portraits/econ-smith.jpg"),
-            ("凯恩斯", "宏观经济学关键人物", "危机时刻需要逆周期思维。", "portraits/econ-keynes.jpg"),
-            ("弗里德曼", "货币学派代表", "把政策效果放回数据里检验。", "portraits/econ-friedman.jpg"),
+            ("亚当·斯密", "古典经济学之父", "观察市场与分工的长期规律。", "portraits/econ-smith.jpg"),
+            ("凯恩斯", "现代宏观经济学缔造者", "逆周期思维应对宏观波动。", "portraits/econ-keynes.jpg"),
         ],
     },
     {
@@ -54,34 +68,50 @@
         "name_zh": "文学",
         "theme_color": "#DC2626",
         "figures": [
-            ("荷马", "史诗传统代表", "讲述人类命运的原型叙事。", "portraits/lit-homer.jpg"),
-            ("莎士比亚", "戏剧巨匠", "把复杂人性放上舞台。", "portraits/lit-shakespeare.jpg"),
-            ("曹雪芹", "章回小说高峰", "在细节中写尽社会与人心。", "portraits/lit-caoxueqin.jpg"),
+            ("苏轼", "中国文学大家", "以豪放与旷达拓展诗文边界。", "avatars/lit-sushi.svg"),
+            ("屈原", "中国文学源头代表", "以楚辞传统塑造抒情高峰。", "avatars/lit-quyuan.svg"),
+            ("莎士比亚", "戏剧大师", "把复杂人性放上舞台。", "portraits/lit-shakespeare.jpg"),
         ],
     },
 ]
 
 
+SUBJECT_MENU = [
+    {"slug": "math", "label": "数学"},
+    {"slug": "physics", "label": "物理"},
+    {"slug": "cs", "label": "计算机"},
+    {"slug": "ee", "label": "电子信息"},
+    {"slug": "chemistry", "label": "化学"},
+    {"slug": "economics", "label": "经济学"},
+    {"slug": "literature", "label": "文学"},
+]
+
+
 ORACLE_LINES = {
     "math": [
-        "证明会先困住你，再成就你。",
         "先把定义写清，答案会自己浮现。",
         "每一步都成立，终点自然成立。",
+        "把导数和积分当作两把钥匙。",
     ],
     "physics": [
         "先画受力图，再谈世界真相。",
-        "别怕单位检查，它是最后的守门员。",
         "边界条件写对了，题目就松口了。",
-    ],
-    "chemistry": [
-        "配平不是机械活，是守恒的仪式。",
-        "结构决定性质，性质决定命运。",
-        "先看反应条件，再下结论。",
+        "单位检查永远是最后的守门员。",
     ],
     "cs": [
         "先跑通最小样例，再追求极致性能。",
         "边界情况是算法真正的考场。",
         "调试不是失败，是把未知变已知。",
+    ],
+    "ee": [
+        "先到时域看结构，再去频域看本质。",
+        "电路先列 KCL/KVL，再谈技巧。",
+        "通信题先找信道，再找编码策略。",
+    ],
+    "chemistry": [
+        "结构决定性质，性质决定命运。",
+        "先看反应条件，再下结论。",
+        "热力学判方向，动力学定速度。",
     ],
     "economics": [
         "先分清短期冲击与长期趋势。",
@@ -98,81 +128,214 @@ ORACLE_LINES = {
 
 CATEGORY_NODES = [
     {
-        "slug": "physics-node",
-        "label": "节点：物理学",
-        "subject_slugs": ["physics"],
+        "slug": "math-stat",
+        "subject_slug": "math",
+        "label": "高等数学 / 微积分",
+        "figure_names": ["牛顿", "莱布尼茨"],
     },
     {
-        "slug": "chemistry-node",
-        "label": "节点：化学",
-        "subject_slugs": ["chemistry"],
+        "slug": "math-linear-algebra",
+        "subject_slug": "math",
+        "label": "线性代数",
+        "figure_names": ["高斯"],
+    },
+    {
+        "slug": "math-prob-stat",
+        "subject_slug": "math",
+        "label": "概率论与数理统计",
+        "figure_names": ["拉普拉斯"],
+    },
+    {
+        "slug": "physics-node",
+        "subject_slug": "physics",
+        "label": "大学物理（力学与热学）",
+        "figure_names": ["伽利略", "牛顿"],
+    },
+    {
+        "slug": "physics-electromagnetism",
+        "subject_slug": "physics",
+        "label": "电磁场与电磁波",
+        "figure_names": ["麦克斯韦"],
+    },
+    {
+        "slug": "physics-quantum",
+        "subject_slug": "physics",
+        "label": "量子力学",
+        "figure_names": ["薛定谔"],
     },
     {
         "slug": "cs-node",
-        "label": "节点：计算机",
-        "subject_slugs": ["cs"],
+        "subject_slug": "cs",
+        "label": "程序设计基础（C 语言等）",
+        "figure_names": ["丹尼斯·里奇"],
     },
     {
-        "slug": "math-stat",
-        "label": "节点：数学与统计",
-        "subject_slugs": ["math"],
+        "slug": "cs-algorithm",
+        "subject_slug": "cs",
+        "label": "数据结构与算法",
+        "figure_names": ["Donald Knuth"],
     },
     {
-        "slug": "humanities-social",
-        "label": "节点：人文与社科",
-        "subject_slugs": ["literature"],
+        "slug": "cs-architecture",
+        "subject_slug": "cs",
+        "label": "计算机组成原理",
+        "figure_names": ["冯·诺依曼"],
+    },
+    {
+        "slug": "cs-os",
+        "subject_slug": "cs",
+        "label": "操作系统",
+        "figure_names": ["林纳斯·托瓦兹"],
+    },
+    {
+        "slug": "cs-network",
+        "subject_slug": "cs",
+        "label": "计算机网络",
+        "figure_names": ["温特·瑟夫"],
+    },
+    {
+        "slug": "ee-node",
+        "subject_slug": "ee",
+        "label": "电路分析基础",
+        "figure_names": ["基尔霍夫"],
+    },
+    {
+        "slug": "ee-analog-digital",
+        "subject_slug": "ee",
+        "label": "模拟与数字电子技术",
+        "figure_names": ["肖克利"],
+    },
+    {
+        "slug": "ee-signal-system",
+        "subject_slug": "ee",
+        "label": "信号与系统",
+        "figure_names": ["傅里叶"],
+    },
+    {
+        "slug": "ee-communication",
+        "subject_slug": "ee",
+        "label": "通信原理",
+        "figure_names": ["香农"],
+    },
+    {
+        "slug": "chemistry-node",
+        "subject_slug": "chemistry",
+        "label": "无机化学",
+        "figure_names": ["门捷列夫"],
+    },
+    {
+        "slug": "chemistry-organic",
+        "subject_slug": "chemistry",
+        "label": "有机化学",
+        "figure_names": ["凯库勒"],
+    },
+    {
+        "slug": "chemistry-physical",
+        "subject_slug": "chemistry",
+        "label": "物理化学",
+        "figure_names": ["吉布斯"],
     },
     {
         "slug": "econ-management",
-        "label": "节点：经济与管理",
-        "subject_slugs": ["economics"],
+        "subject_slug": "economics",
+        "label": "微观经济学",
+        "figure_names": ["亚当·斯密"],
+    },
+    {
+        "slug": "econ-macro",
+        "subject_slug": "economics",
+        "label": "宏观经济学",
+        "figure_names": ["凯恩斯"],
+    },
+    {
+        "slug": "humanities-social",
+        "subject_slug": "literature",
+        "label": "中国文学史",
+        "figure_names": ["苏轼", "屈原"],
+    },
+    {
+        "slug": "literature-foreign",
+        "subject_slug": "literature",
+        "label": "外国文学史",
+        "figure_names": ["莎士比亚"],
     },
 ]
 
 
+_MATH_FLOAT = [
+    "泰勒展开精度 +1",
+    "矩阵秩未降",
+    "洛必达豁免",
+    "临时记忆扩容",
+    "证明链路完整",
+]
+_PHYSICS_FLOAT = [
+    "受力分析视野开阔 +1",
+    "边界条件写对了 +1",
+    "单位检查通过",
+    "临场推导稳定",
+    "睡眠剥夺抗性 +1",
+]
+_CS_FLOAT = [
+    "BUG 退散",
+    "编译 0 Error",
+    "时间复杂度下降",
+    "边界条件已覆盖",
+    "发际线稳固 +1",
+]
+_EE_FLOAT = [
+    "KCL/KVL 贯通 +1",
+    "频域视野开启",
+    "采样定理稳定命中",
+    "调制识别成功",
+    "信号链路噪声下降",
+]
+_CHEM_FLOAT = [
+    "配平速度 +1",
+    "反应路径已锁定",
+    "滴定终点命中",
+    "结构式稳定",
+    "记忆链路加固",
+]
+_ECON_FLOAT = [
+    "模型参数收敛 +1",
+    "图表解释力 +1",
+    "边际分析清晰",
+    "政策题手感 +1",
+    "宏观叙事稳定",
+]
+_LIT_FLOAT = [
+    "文本细读命中率 +1",
+    "论证结构稳定",
+    "关键词召回 +1",
+    "阅读耐性 +1",
+    "引用素材已就位",
+]
+
+
 CATEGORY_FLOAT_LINES = {
-    "physics-node": [
-        "受力分析视野开阔 +1",
-        "边界条件写对了 +1",
-        "单位检查通过",
-        "临场推导稳定",
-        "睡眠剥夺抗性 +1",
-    ],
-    "chemistry-node": [
-        "配平速度 +1",
-        "反应路径已锁定",
-        "滴定终点命中",
-        "结构式稳定",
-        "记忆链路加固",
-    ],
-    "cs-node": [
-        "BUG 退散",
-        "编译 0 Error",
-        "时间复杂度下降",
-        "边界条件已覆盖",
-        "发际线稳固 +1",
-    ],
-    "math-stat": [
-        "泰勒展开精度 +1",
-        "矩阵秩未降",
-        "洛必达豁免",
-        "临时记忆扩容",
-        "证明链路完整",
-    ],
-    "humanities-social": [
-        "文本细读命中率 +1",
-        "论证结构稳定",
-        "关键词召回 +1",
-        "阅读耐性 +1",
-        "引用素材已就位",
-    ],
-    "econ-management": [
-        "模型参数收敛 +1",
-        "图表解释力 +1",
-        "边际分析清晰",
-        "政策题手感 +1",
-        "宏观叙事稳定",
-    ],
+    "math-stat": _MATH_FLOAT,
+    "math-linear-algebra": _MATH_FLOAT,
+    "math-prob-stat": _MATH_FLOAT,
+    "physics-node": _PHYSICS_FLOAT,
+    "physics-electromagnetism": _PHYSICS_FLOAT,
+    "physics-quantum": _PHYSICS_FLOAT,
+    "cs-node": _CS_FLOAT,
+    "cs-algorithm": _CS_FLOAT,
+    "cs-architecture": _CS_FLOAT,
+    "cs-os": _CS_FLOAT,
+    "cs-network": _CS_FLOAT,
+    "ee-node": _EE_FLOAT,
+    "ee-analog-digital": _EE_FLOAT,
+    "ee-signal-system": _EE_FLOAT,
+    "ee-communication": _EE_FLOAT,
+    "chemistry-node": _CHEM_FLOAT,
+    "chemistry-organic": _CHEM_FLOAT,
+    "chemistry-physical": _CHEM_FLOAT,
+    "econ-management": _ECON_FLOAT,
+    "econ-macro": _ECON_FLOAT,
+    "humanities-social": _LIT_FLOAT,
+    "literature-foreign": _LIT_FLOAT,
     "default": [
         "睡眠剥夺抗性 +1",
         "发际线稳固",
@@ -190,4 +353,3 @@ DEFAULT_SENSITIVE_WORDS = [
     "色情",
     "暴力",
 ]
-

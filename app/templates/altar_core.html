@@ -7,7 +7,7 @@
 {% block content %}
 <section
     id="coreAltar"
-    class="core-altar"
+    class="core-altar holo-deck-panel"
     data-category-slug="{{ category.slug }}"
     data-figure-id="{{ founder.id }}"
     data-founder-name="{{ founder.name }}"
@@ -17,11 +17,12 @@
 >
     <header class="altar-topbar">
         <div class="title-stack">
+            <span class="stage-chip stage-chip-sm">[ COURSE.NODE: {{ category.slug|upper }} ]</span>
             <h1>{{ category.label }}</h1>
             <p class="stack-sub">Cyber Ritual Terminal</p>
         </div>
 
-        <div id="sanityPanel" class="sanity-panel chamfer">
+        <div id="sanityPanel" class="sanity-panel chamfer holo-subpanel">
             <div class="sanity-head">
                 <span class="sanity-icon">⎔</span>
                 <span>理智值 / SANITY</span>
@@ -37,7 +38,7 @@
     </header>
 
     <section class="deity-zone">
-        <div id="deityDropZone" class="deity-frame chamfer" aria-label="献祭区">
+        <div id="deityDropZone" class="deity-frame chamfer holo-subpanel" aria-label="献祭区">
             <div class="holo-grid" aria-hidden="true"></div>
             <img id="deityImage" src="{{ url_for('static', filename=founder.avatar_url) }}" alt="{{ founder.name }}">
             <div class="holo-base" aria-hidden="true"></div>
@@ -48,7 +49,7 @@
     </section>
 
     <section class="altar-bottom">
-        <div class="knock-panel chamfer">
+        <div class="knock-panel chamfer holo-subpanel">
             <button id="knockBtn" class="knock-btn" type="button">
                 <span class="knock-visual">
                     <img class="knock-fish" src="{{ url_for('static', filename='assets/muyu-main.avif') }}" alt="赛博木鱼">
@@ -61,16 +62,16 @@
             </button>
         </div>
 
-        <div class="inventory-panel chamfer">
+        <div class="inventory-panel chamfer holo-subpanel">
             <h2>已购祭品</h2>
             <div id="inventoryZone" class="inventory-zone"></div>
         </div>
     </section>
 
-    <section class="shop-panel chamfer">
+    <section class="shop-panel chamfer holo-subpanel">
         <h2>黑市货架</h2>
         <div class="shop-grid">
-            <article class="shop-item chamfer">
+            <article class="shop-item chamfer holo-item">
                 <div class="item-art brain-art" aria-hidden="true">
                     <img src="{{ url_for('static', filename='assets/icon-brain.svg') }}" alt="">
                 </div>
@@ -78,7 +79,7 @@
                 <p>售价：50 理智</p>
                 <button class="buy-btn" data-item="brain" data-cost="50" type="button">购买</button>
             </article>
-            <article class="shop-item chamfer">
+            <article class="shop-item chamfer holo-item">
                 <div class="item-art floppy-art" aria-hidden="true">
                     <img src="{{ url_for('static', filename='assets/icon-floppy.svg') }}" alt="">
                 </div>
@@ -86,7 +87,7 @@
                 <p>售价：100 理智</p>
                 <button class="buy-btn" data-item="floppy" data-cost="100" type="button">购买</button>
             </article>
-            <article class="shop-item chamfer">
+            <article class="shop-item chamfer holo-item">
                 <div class="item-art amulet-art" aria-hidden="true">
                     <img src="{{ url_for('static', filename='assets/icon-amulet.svg') }}" alt="">
                 </div>
@@ -97,7 +98,7 @@
         </div>
     </section>
 
-    <p id="blessingMsg" class="blessing-msg" role="status"></p>
+    <p id="blessingMsg" class="blessing-msg holo-subpanel" role="status"></p>
     <div id="fireworksLayer" class="fireworks-layer" aria-hidden="true"></div>
 </section>
 

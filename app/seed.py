@@ -47,7 +47,23 @@ def seed_subjects_and_figures():
     for subject_data in SUBJECT_SEED_DATA:
         subject = subject_map.get(subject_data["slug"])
         if not subject:
-            continue
+            subject = Subject(
+                slug=subject_data["slug"],
+                name_zh=subject_data["name_zh"],
+                theme_color=subject_data["theme_color"],
+            )
+            db.session.add(subject)
+            db.session.flush()
+            subject_map[subject.slug] = subject
+            updated = True
+
+        if subject.name_zh != subject_data["name_zh"]:
+            subject.name_zh = subject_data["name_zh"]
+            updated = True
+
+        if subject.theme_color != subject_data["theme_color"]:
+            subject.theme_color = subject_data["theme_color"]
+            updated = True
 
         figure_map = {item.name: item for item in Figure.query.filter_by(subject_id=subject.id).all()}
 
@@ -67,6 +83,14 @@ def seed_subjects_and_figures():
                 )
                 updated = True
                 continue
+
+            if figure.title != title:
+                figure.title = title
+                updated = True
+
+            if figure.bio_short != bio_short:
+                figure.bio_short = bio_short
+                updated = True
 
             if avatar_url and figure.avatar_url != avatar_url:
                 figure.avatar_url = avatar_url
