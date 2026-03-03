@@ -11,8 +11,12 @@
         <img class="founder-portrait" src="{{ url_for('static', filename=founder.avatar_url) }}" alt="{{ founder.name }}">
     </div>
     <div class="founder-caption">
-        <h1>{{ founder.name }}</h1>
-        <p>{{ category.label }} · {{ founder.title }}</p>
+        <h1>
+            <a class="founder-name-link" href="{{ url_for('pages.figure_intro', category_slug=category.slug) }}">
+                {{ founder.name }}
+            </a>
+        </h1>
+        <p>{{ category.label }} · {{ founder.title }} · 点击姓名查看生平简介</p>
     </div>
     <button id="connectBtn" class="connect-btn" type="button">Press [ENTER] to Connect...</button>
 </section>

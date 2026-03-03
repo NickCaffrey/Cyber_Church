@@ -3,6 +3,7 @@ import random
 from flask import Blueprint, abort, render_template, request
 
 from ..constants import CATEGORY_FLOAT_LINES, CATEGORY_NODES, ORACLE_LINES, SUBJECT_MENU
+from ..figure_bios import get_bio_paragraphs
 from ..models import Figure, Subject
 
 
@@ -123,6 +124,27 @@ def node_founder(category_slug):
         abort(404)
 
     return render_template("node_founder.html", category=category, founder=founder)
+
+
+@bp.route("/node/<category_slug>/intro")
+def figure_intro(category_slug):
+    category = get_category_or_404(category_slug)
+    founder = category["founder"]
+    if founder is None:
+        abort(404)
+
+    bio_paragraphs = get_bio_paragraphs(
+        founder.name,
+        founder.title,
+        founder.bio_short,
+    )
+
+    return render_template(
+        "figure_intro.html",
+        category=category,
+        founder=founder,
+        bio_paragraphs=bio_paragraphs,
+    )
 
 
 @bp.route("/altar-core/<category_slug>")
